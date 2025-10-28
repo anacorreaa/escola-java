@@ -14,7 +14,7 @@ public record ProfessorRequest(
         @Min(value = 0, message = "Price must be greater than or equal to 0")
         double price,
         
-        Long categoryId,
+        Long cursoId,
 
-        Set<Long> tagIds
+        Set<Long> disciplinaIds
 ) {}

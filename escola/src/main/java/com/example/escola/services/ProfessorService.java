@@ -31,14 +31,14 @@ public class ProfessorService {
     @Autowired
     private DisciplinaRepository disciplinaRepository;
 
-    public List<ProfessorResponse> getProfessors() {
+    public List<ProfessorResponse> getProfessor() {
         return repository.findAll()
                 .stream()
                 .map(ProfessorMapper::toDTO)
                 .toList();
     }
 
-    public ProfessorResponse getProfessortById(long id) {
+    public ProfessorResponse getProfessorById(long id) {
         return repository.findById(id)
                 .map(ProfessorMapper::toDTO)
                 .orElseThrow(() -> new EntityNotFoundException("Professor não cadastrado"));
@@ -61,12 +61,12 @@ public class ProfessorService {
             professor.setCurso(curso);
         }
         
-        if (request.DisciplinaIds() != null && !request.disciplinaIds().isEmpty()) {
-            Set<Disciplina> tags = new HashSet<>();
+        if (request.disciplinaIds() != null && !request.disciplinaIds().isEmpty()) {
+            Set<Disciplina> disciplinas = new HashSet<>();
             for (Long disciplinaId : request.disciplinaIds()) {
-                Disciplina disciplina = disciplinaRepositoryRepository.findById(disciplinaIdId)
-                    .orElseThrow(() -> new EntityNotFoundException("Disciplina não encontrada: " + tagId));
-                tags.add(disciplina);
+                Disciplina disciplina = disciplinaRepository.findById(disciplinaId)
+                    .orElseThrow(() -> new EntityNotFoundException("Disciplina não encontrada: " + disciplinaId));
+                disciplinas.add(disciplina);
             }
             professor.setDisciplinas(disciplinas);
         }

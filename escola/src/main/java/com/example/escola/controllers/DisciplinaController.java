@@ -54,8 +54,8 @@ public class DisciplinaController {
     }
     
     @PutMapping("/{id}")
-    public ResponseEntity<DisciplinaResponse> updateTag(@PathVariable Long id, @Valid @RequestBody DisciplinaRequest request) {
-        DisciplinaRequest disciplina = service.updateDisciplina(id, request);
+    public ResponseEntity<DisciplinaResponse> updateDisciplina(@PathVariable Long id, @Valid @RequestBody DisciplinaRequest request) {
+        DisciplinaResponse disciplina = service.updateDisciplina(id, request);
         return ResponseEntity.ok(disciplina);
     }
     

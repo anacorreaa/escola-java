@@ -32,13 +32,13 @@ public class DisciplinaService {
         return DisciplinaMapper.toResponse(disciplina);
     }
     
-    public DisciplinaResponse createTag(DisciplinaRequest request) {
+    public DisciplinaResponse createDisciplina(DisciplinaRequest request) {
         Disciplina disciplina = DisciplinaMapper.toEntity(request);
         disciplina = repository.save(disciplina);
         return DisciplinaMapper.toResponse(disciplina);
     }
     
-    public DisciplinaResponse updateTag(Long id, DisciplinaRequest request) {
+    public DisciplinaResponse updateDisciplina(Long id, DisciplinaRequest request) {
         Disciplina disciplina = repository.findById(id)
             .orElseThrow(() -> new EntityNotFoundException("Disciplina não encontrada"));
         disciplina.setName(request.name());

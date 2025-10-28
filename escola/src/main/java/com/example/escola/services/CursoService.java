@@ -33,19 +33,19 @@ public class CursoService {
             .toList();
     }
     
-    public CursoResponse getCategoryById(Long id) {
+    public CursoResponse getCursoById(Long id) {
         Curso curso = cursoRepository.findById(id)
             .orElseThrow(() -> new EntityNotFoundException("Curso não encontrado"));
         return CursoMapper.toResponse(curso);
     }
     
-    public CursoResponse createCategory(CursoRequest request) {
+    public CursoResponse createCurso(CursoRequest request) {
         Curso curso = CursoMapper.toEntity(request);
         curso = cursoRepository.save(curso);
         return CursoMapper.toResponse(curso);
     }
     
-    public CursoResponse updateCategory(Long id, CursoRequest request) {
+    public CursoResponse updateCurso(Long id, CursoRequest request) {
         Curso curso = cursoRepository.findById(id)
             .orElseThrow(() -> new EntityNotFoundException("Curso não encontrado"));
         curso.setName(request.name());
@@ -53,7 +53,7 @@ public class CursoService {
         return CursoMapper.toResponse(curso);
     }
     
-    public void deleteCategory(Long id) {
+    public void deleteCurso(Long id) {
         if (!cursoRepository.existsById(id)) {
             throw new EntityNotFoundException("Curso não encontrado");
         }

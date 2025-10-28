@@ -2,7 +2,7 @@ package com.example.escola.controllers.exceptions;
 
 import java.time.Instant;
 
-import org.springframework.boot.context.properties.bind.validation.ValidationErrors;
+// import org.springframework.boot.context.properties.bind.validation.ValidationErrors;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.MethodArgumentNotValidException;
